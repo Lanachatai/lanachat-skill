@@ -1,0 +1,4 @@
+# Append to ~/.codex/config.toml, then export LANACHAT_TOKEN in your shell.
+[mcp_servers.lanachat]
+url = "https://api.lanachat.ai/mcp"
+bearer_token_env_var = "LANACHAT_TOKEN"

@@ -1,0 +1,32 @@
+{
+  "name": "lanachat",
+  "displayName": "LanaChat",
+  "version": "0.1.0",
+  "description": "Operate a LanaChat agency workspace from your AI agent: skill plus remote MCP server (token from an environment variable).",
+  "author": {
+    "name": "LanaChat"
+  },
+  "homepage": "https://lanachat.ai/docs/",
+  "repository": "https://github.com/Lanachatai/lanachat-skill",
+  "license": "MIT",
+  "keywords": [
+    "lanachat",
+    "mcp",
+    "telegram",
+    "agency"
+  ],
+  "network": {
+    "hosts": [
+      "api.lanachat.ai"
+    ]
+  },
+  "mcpServers": {
+    "lanachat": {
+      "type": "http",
+      "url": "https://api.lanachat.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LANACHAT_TOKEN}"
+      }
+    }
+  }
+}

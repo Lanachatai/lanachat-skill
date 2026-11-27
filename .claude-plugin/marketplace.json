@@ -1,0 +1,12 @@
+{
+  "name": "lanachat-skill",
+  "description": "LanaChat skill and MCP connection for AI agents",
+  "owner": { "name": "LanaChat" },
+  "plugins": [
+    {
+      "name": "lanachat",
+      "source": "./",
+      "description": "LanaChat skill plus the LanaChat MCP server (Bearer token from LANACHAT_TOKEN)"
+    }
+  ]
+}

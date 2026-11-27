@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "lanachat": {
+      "url": "https://api.lanachat.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:LANACHAT_TOKEN}"
+      }
+    }
+  }
+}
