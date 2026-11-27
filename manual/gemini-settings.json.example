@@ -3,7 +3,7 @@
     "lanachat": {
       "httpUrl": "https://api.lanachat.ai/mcp",
       "headers": {
-        "Authorization": "Bearer <YOUR_LANACHAT_TOKEN>"
+        "Authorization": "Bearer $LANACHAT_TOKEN"
       }
     }
   }

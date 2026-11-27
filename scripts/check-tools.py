@@ -21,6 +21,8 @@ NOT_TOOLS = {
     "weekly_sales", "safety_alerts", "prepare_vault",
     "search_tools", "execute_tool",
 }
+# Field and status names that are not tools (reviewed by hand).
+FIELDS = {"pending_approval", "request_id", "replies_blocked_by", "next_step", "assign_licence"}
 
 
 def load(argv):
@@ -40,16 +42,22 @@ def main(argv):
     tools = {p.rsplit("/", 1)[-1] for p in spec["paths"]}
     verbs = {t.split("_", 1)[0] for t in tools}
     bad = []
+    unclassified = []
     seen = set()
     for f in FILES:
         for tok in re.findall(r"`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`", f.read_text()):
-            if tok in NOT_TOOLS or tok.split("_", 1)[0] not in verbs:
+            if tok in NOT_TOOLS or tok in FIELDS:
+                continue
+            if tok.split("_", 1)[0] not in verbs:
+                unclassified.append((f.name, tok))
                 continue
             seen.add(tok)
             if tok not in tools:
                 bad.append((f.name, tok))
     for name, tok in bad:
         print(f"UNKNOWN TOOL in {name}: {tok}")
+    for name, tok in unclassified:
+        print(f"WARNING not checked (first word is not a known tool verb) in {name}: {tok}")
     print(f"{len(seen)} tool names cited, {len(tools)} tools in OpenAPI, {len(bad)} unknown")
     return 1 if bad else 0
 
